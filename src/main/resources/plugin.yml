@@ -1,0 +1,41 @@
+name: StaffTools
+version: ${project.version}
+main: dev.stafftools.StaffTools
+api-version: '1.21'
+description: Staff GUI, server-wide alerts and temporary join bans (timeouts).
+
+commands:
+  staff:
+    description: Open the staff panel
+    usage: /staff
+    permission: stafftools.staff
+  alert:
+    description: Broadcast an alert to the whole server
+    usage: /alert <message>
+    permission: stafftools.alert
+  timeout:
+    description: Temporarily block a player from joining
+    usage: /timeout <player> <duration> [reason]
+    permission: stafftools.timeout
+  untimeout:
+    description: Remove a player's timeout
+    usage: /untimeout <player>
+    permission: stafftools.timeout
+
+permissions:
+  stafftools.staff:
+    description: Use /staff and the GUI
+    default: op
+  stafftools.alert:
+    description: Use /alert
+    default: op
+  stafftools.timeout:
+    description: Use /timeout and /untimeout
+    default: op
+  stafftools.*:
+    description: All StaffTools permissions
+    default: op
+    children:
+      stafftools.staff: true
+      stafftools.alert: true
+      stafftools.timeout: true
